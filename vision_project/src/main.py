@@ -1,6 +1,14 @@
 import argparse
 import os
-from video_processor import process_single, process_multi
+
+# Support running both as a package (python -m src.main) and as a script
+# (python src/main.py or in some Docker setups). Try a package-relative
+# import first, then fall back to a top-level import.
+try:
+    from .video_processor import process_single, process_multi
+except Exception:
+    # ImportError / ValueError when executed as a script: fallback
+    from video_processor import process_single, process_multi
 
 def parse_args():
     p = argparse.ArgumentParser("Video logo overlay")

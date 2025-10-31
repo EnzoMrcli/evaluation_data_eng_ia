@@ -1,7 +1,13 @@
 # src/video_processor.py
 import cv2
 import numpy as np
-from utils import load_logo, resize_logo_to_frame, compute_position
+
+# Support package-relative and top-level imports so the module can be run
+# both as a package (python -m src.main) and as a script (python src/main.py)
+try:
+    from .utils import load_logo, resize_logo_to_frame, compute_position
+except Exception:
+    from utils import load_logo, resize_logo_to_frame, compute_position
 from multiprocessing import Pool, cpu_count
 from tqdm import tqdm
 
