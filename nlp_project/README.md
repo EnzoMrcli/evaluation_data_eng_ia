@@ -70,6 +70,8 @@ Accès via Swagger :
 http://localhost:8000/docs
 ```
 
+![Swagger](img/image.png)
+
 ### Endpoints disponibles
 
 | Méthode | Route | Description |
@@ -80,46 +82,6 @@ http://localhost:8000/docs
 | `GET` | `/api/documents/{id}/chapters` | Retourne uniquement les chapitres |
 | `GET` | `/api/documents/{id}/sections` | Retourne toutes les sections et paragraphes |
 | `DELETE` | `/api/documents/{id}` | Supprime un document |
-
----
-
-## 🧪 Exemples d’utilisation
-
-### 📤 Upload d’un PDF
-**(Windows PowerShell)**  
-```powershell
-curl.exe -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_fictif.pdf"
-```
-
-**(Linux / Git Bash)**  
-```bash
-curl -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_fictif.pdf"
-```
-
-### 📋 Lister les documents
-```bash
-curl http://localhost:8000/api/documents
-```
-
-### 📘 Obtenir un document complet
-```bash
-curl http://localhost:8000/api/documents/<id>
-```
-
-### 📑 Extraire uniquement les chapitres
-```bash
-curl http://localhost:8000/api/documents/<id>/chapters
-```
-
-### 📚 Extraire les sections
-```bash
-curl http://localhost:8000/api/documents/<id>/sections
-```
-
-### 🗑️ Supprimer un document
-```bash
-curl -X DELETE http://localhost:8000/api/documents/<id>
-```
 
 ---
 
@@ -168,4 +130,56 @@ curl -X DELETE http://localhost:8000/api/documents/<id>
 - ✅ Code complet fonctionnel
 - ✅ Dockerfile + docker-compose
 - ✅ PDF traité
-- Captures / tests via API (Swagger, cURL)
+- ✅ Captures / tests via API (Swagger, cURL)
+
+---
+
+## 🧪 Exemples d’utilisation
+
+### 📤 Upload d’un PDF
+**(Windows PowerShell)**  
+```powershell
+curl.exe -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_fictif.pdf"
+```
+![Upload pdf](img/pdf.png)
+![Upload pdf2](img/pdf2.png)
+
+**(Linux / Git Bash)**  
+```bash
+curl -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_fictif.pdf"
+```
+
+### 📋 Lister les documents
+```bash
+curl http://localhost:8000/api/documents
+```
+
+![list](img/list.png)
+
+### 📘 Obtenir un document complet
+```bash
+curl http://localhost:8000/api/documents/<id>
+```
+
+![docID](img/docid.png)
+
+### 📑 Extraire uniquement les chapitres
+```bash
+curl http://localhost:8000/api/documents/<id>/chapters
+```
+
+![chap](img/chap.png)
+
+### 📚 Extraire les sections
+```bash
+curl http://localhost:8000/api/documents/<id>/sections
+```
+
+![sections](img/sections.png)
+
+### 🗑️ Supprimer un document
+```bash
+curl -X DELETE http://localhost:8000/api/documents/<id>
+```
+
+![delete](img/delete.png)
