@@ -1,95 +1,94 @@
 # 🧠 NLP Project — Extraction & API
 
-## 🚀 Objectif
+## 🚀 Goal
 
-Ce projet implémente un pipeline complet de **traitement de texte (NLP)** autour d’un document PDF fictif.
-L’objectif est de :
+This project implements a **natural language processing (NLP)** pipeline for a fictional PDF. It:
 
-1. Extraire et nettoyer automatiquement le contenu du fichier PDF ;
-2. Identifier et structurer les **chapitres, sections et paragraphes** ;
-3. Stocker les données extraites dans une base **MongoDB conteneurisée** ;
-4. Fournir une **API FastAPI** exposant ces données (CRUD, filtrage, extraction).
+1. Extracts and cleans the PDF text automatically.
+2. Identifies and structures **chapters, sections, and paragraphs**.
+3. Stores the extracted data in a **containerized MongoDB database**.
+4. Exposes the data through a **FastAPI API** (CRUD, filtering, and extraction).
 
 ---
 
-## 🧩 Structure du projet
+## 🧩 Project Structure
 
 ```
 nlp_project/
 │
 ├── app/
-│   ├── main.py                  # Point d’entrée FastAPI
-│   ├── api/routes.py            # Routes API (loadpdf, CRUD, extractions)
+│   ├── main.py                  # FastAPI entry point
+│   ├── api/routes.py            # API routes (loadpdf, CRUD, extraction)
 │   ├── core/config.py           # Configuration (.env, Mongo)
-│   ├── core/database.py         # Connexion MongoDB
-│   ├── services/pdf_extractor.py# Extraction et structuration PDF
-│   ├── models/document_model.py # Modèles Pydantic
+│   ├── core/database.py         # MongoDB connection
+│   ├── services/pdf_extractor.py# PDF extraction and structuring
+│   ├── models/document_model.py # Pydantic models
 │
-├── data/document_fictif.pdf     # Exemple de fichier PDF
+├── data/document_fictif.pdf     # Sample PDF file
 ├── Dockerfile                   # Image FastAPI
 ├── docker-compose.yml           # Stack FastAPI + MongoDB
-├── requirements.txt             # Dépendances
-└── README_FULL.md               # Documentation complète
+├── requirements.txt             # Dependencies
+└── README_FULL.md               # Full documentation
 ```
 
 ---
 
-## ⚙️ Installation & Lancement
+## ⚙️ Setup and Run
 
-### 1️⃣ Prérequis
-- Docker & Docker Compose installés
-- Python 3.10+ (si exécution locale)
+### 1️⃣ Requirements
+- Docker and Docker Compose
+- Python 3.10+ (for local execution)
 
-### 2️⃣ Démarrage rapide avec Docker
+### 2️⃣ Docker Quick Start
 
 ```bash
 docker-compose up --build
 ```
 
-> 💡 L’API sera disponible sur : http://localhost:8000  
-> MongoDB tourne sur : mongodb://localhost:27017
+> 💡 The API runs at: http://localhost:8000  
+> MongoDB runs at: mongodb://localhost:27017
 
 ---
 
-## 🧠 Pipeline NLP
+## 🧠 NLP Pipeline
 
-### Étapes automatiques
-1. Lecture du fichier PDF via `PyMuPDF` ;
-2. Nettoyage du texte (suppression de sauts de lignes inutiles, espaces multiples) ;
-3. Détection des chapitres (`1. ...`), sections (`1.1 ...`) et paragraphes ;
-4. Structure du document sous forme JSON ;
-5. Insertion en base MongoDB.
+### Pipeline Steps
+1. Read the PDF with `PyMuPDF`.
+2. Clean the text by removing unnecessary line breaks and extra spaces.
+3. Detect chapters (`1. ...`), sections (`1.1 ...`), and paragraphs.
+4. Represent the document as structured JSON.
+5. Insert the document into MongoDB.
 
 ---
 
-## 🌐 API FastAPI
+## 🌐 FastAPI API
 
-### Documentation interactive
-Accès via Swagger :
+### Interactive Documentation
+Open Swagger UI:
 ```
 http://localhost:8000/docs
 ```
 
 ![Swagger](img/image.png)
 
-### Endpoints disponibles
+### Available Endpoints
 
-| Méthode | Route | Description |
+| Method | Route | Description |
 |----------|--------|-------------|
-| `POST` | `/api/loadpdf` | Charge un PDF, extrait et stocke le contenu |
-| `GET` | `/api/documents` | Liste tous les documents disponibles |
-| `GET` | `/api/documents/{id}` | Retourne le contenu complet d’un document |
-| `GET` | `/api/documents/{id}/chapters` | Retourne uniquement les chapitres |
-| `GET` | `/api/documents/{id}/sections` | Retourne toutes les sections et paragraphes |
-| `DELETE` | `/api/documents/{id}` | Supprime un document |
+| `POST` | `/api/loadpdf` | Uploads a PDF, extracts its text, and stores the result |
+| `GET` | `/api/documents` | Lists stored documents |
+| `GET` | `/api/documents/{id}` | Returns the full document |
+| `GET` | `/api/documents/{id}/chapters` | Returns only the chapters |
+| `GET` | `/api/documents/{id}/sections` | Returns all sections and paragraphs |
+| `DELETE` | `/api/documents/{id}` | Deletes a document |
 
 ---
 
-## 🧱 Base de données MongoDB
+## 🧱 MongoDB Database
 
-- Base : `nlp_database`
-- Collection : `documents`
-- Structure typique :
+- Database: `nlp_database`
+- Collection: `documents`
+- Example structure (the sample PDF is in French):
 
 ```json
 {
@@ -112,31 +111,31 @@ http://localhost:8000/docs
 
 ---
 
-## 🧰 Technologies utilisées
+## 🧰 Technology Stack
 
-| Catégorie | Outils |
+| Category | Tools |
 |------------|--------|
-| Langage | Python 3.10 |
-| Framework API | FastAPI |
-| Base de données | MongoDB |
-| Parsing PDF | PyMuPDF |
-| Conteneurisation | Docker, Docker Compose |
-| Client Mongo Async | Motor |
+| Language | Python 3.10 |
+| API framework | FastAPI |
+| Database | MongoDB |
+| PDF parsing | PyMuPDF |
+| Containerization | Docker, Docker Compose |
+| Async MongoDB client | Motor |
 | Configuration | pydantic-settings, python-dotenv |
 
 ---
 
-**Livrables :**
-- ✅ Code complet fonctionnel
+**Deliverables:**
+- ✅ Working source code
 - ✅ Dockerfile + docker-compose
-- ✅ PDF traité
-- ✅ Captures / tests via API (Swagger, cURL)
+- ✅ Processed PDF
+- ✅ API screenshots and tests (Swagger, cURL)
 
 ---
 
-## 🧪 Exemples d’utilisation
+## 🧪 Usage Examples
 
-### 📤 Upload d’un PDF
+### 📤 Upload a PDF
 **(Windows PowerShell)**  
 ```powershell
 curl.exe -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_fictif.pdf"
@@ -149,35 +148,35 @@ curl.exe -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_ficti
 curl -X POST http://localhost:8000/api/loadpdf -F "file=@data/document_fictif.pdf"
 ```
 
-### 📋 Lister les documents
+### 📋 List documents
 ```bash
 curl http://localhost:8000/api/documents
 ```
 
 ![list](img/list.png)
 
-### 📘 Obtenir un document complet
+### 📘 Retrieve a complete document
 ```bash
 curl http://localhost:8000/api/documents/<id>
 ```
 
 ![docID](img/docid.png)
 
-### 📑 Extraire uniquement les chapitres
+### 📑 Retrieve chapters only
 ```bash
 curl http://localhost:8000/api/documents/<id>/chapters
 ```
 
 ![chap](img/chap.png)
 
-### 📚 Extraire les sections
+### 📚 Retrieve sections
 ```bash
 curl http://localhost:8000/api/documents/<id>/sections
 ```
 
 ![sections](img/sections.png)
 
-### 🗑️ Supprimer un document
+### 🗑️ Delete a document
 ```bash
 curl -X DELETE http://localhost:8000/api/documents/<id>
 ```
